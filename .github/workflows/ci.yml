@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: 自检
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 固定路径 / 本机痕迹审计（必须 0 命中）
+        run: python tools/audit_paths.py .
+
+      - name: Office 私有属性检查（userId / hdid / Zotero 会话 id 必须为 0）
+        run: python tools/scrub_docx_meta.py --check .
+
+      - name: 所有脚本语法编译
+        run: python -m compileall -q paper-deck-pipeline tools
+
+      - name: 安装器 dry-run
+        run: python paper-deck-pipeline/install/install.py --dry-run
+
+      - name: 语言自查器自检（干净样例必须 0 错）
+        run: |
+          cat > /tmp/clean.md <<'EOF'
+          # 标题
+
+          ## 第一节
+
+          第一段第一句写足二十个汉字以上的完整叙述句，用来避免段首出现短句的常见问题。
+          第二句继续把论述往前推一步，把这一节要站住的论点明确写出来，不做额外保留。
+
+          ## 参考文献
+
+          [1] 某某. 某某研究[J]. 某某学报, 2024, 12(3): 1-10.
+          EOF
+          python paper-deck-pipeline/scripts/lint_language.py /tmp/clean.md --strict
+
+      - name: 语言自查器自检（违规样例必须报错）
+        run: |
+          cat > /tmp/bad.md <<'EOF'
+          # 标题
+
+          ## 第一节
+
+          本文仅作初步探讨。
+          受数据限制，本研究未能证明这一结论。
+          需要说明的是，上述结果仅供参考。
+          EOF
+          if python paper-deck-pipeline/scripts/lint_language.py /tmp/bad.md --strict; then
+            echo "违规样例竟然通过了，这是 bug"
+            exit 1
+          fi

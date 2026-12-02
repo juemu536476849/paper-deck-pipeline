@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 运行时产物
+*.log
+.tmp_*/
+99_归档_旧稿/
+00_交付_skill/
+dist/
+build/
+*.zip
+
+# 真实母版与真实数据（绝不入库）
+模版.docx
+*模版.docx
+!paper-deck-pipeline/assets/模版_占位.docx
+01_pdfs/
+02_markdown/
+07_课程论文/
+08_论文插图/
+09_PPT/
+paper-project.json
+*.pdf
+!paper-deck-pipeline/docs/**/*.pdf
+
+# 一次性脚本
+tools/_*.py
+tools/_*.txt
+
+# 本机专有审计规则（含用户名/机构/端口，绝不入库）
+tools/audit_paths.local.txt

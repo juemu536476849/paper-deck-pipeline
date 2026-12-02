@@ -1,0 +1,4 @@
+python-docx>=0.8.11
+lxml>=4.6.0
+PyMuPDF>=1.23.0
+python-pptx>=0.6.21

@@ -1,0 +1,14 @@
+{
+  "gbt7714-2015-bilingual": {
+    "name": "GB/T 7714—2015（顺序编码，双语，姓名不大写，无URL、DOI）",
+    "styleID": "https://zotero-chinese.com/styles/GB-T-7714—2015（顺序编码，双语，姓名不大写，无URL、DOI）",
+    "csl": "assets/styles/gbt7714-2015-bilingual-nouppercase-nourldoi.csl",
+    "lang": "zh-CN"
+  },
+  "gbt7714-2015": {
+    "name": "China National Standard GB/T 7714—2015 (numeric)",
+    "styleID": "http://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric",
+    "csl": "assets/styles/gbt7714-2015-bilingual-nouppercase-nourldoi.csl",
+    "lang": "zh-CN"
+  }
+}

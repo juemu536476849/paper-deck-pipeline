@@ -1,0 +1,24 @@
+{
+  "_comment": "角色规则示例。给 roles 就整套替换内置规则（不合并）；复制本文件改完用 --rules 传入。属性键：style(样式名)/center/no_indent/keep_next；匹配键：index/text_equals/regex/max_len/drawing_only/empty，同时给出则须全部命中。",
+  "table_style": "Table Grid",
+  "table_font_half_points": "18",
+  "table_header_bold": true,
+  "table_cell_jc": "left",
+  "drop_empty_paragraphs": true,
+  "default": {
+    "style": null,
+    "center": false,
+    "no_indent": false,
+    "keep_next": false
+  },
+  "roles": [
+    { "role": "title", "index": 0, "style": "Title", "no_indent": true },
+    { "role": "figure", "drawing_only": true, "empty": true, "center": true, "no_indent": true, "keep_next": true },
+    { "role": "h1", "text_equals": ["摘要", "参考文献", "目录", "致谢", "附录", "ABSTRACT", "References"], "style": "heading 1" },
+    { "role": "h2", "regex": "^\\d+\\.\\d+\\s*\\S", "max_len": 40, "style": "heading 2" },
+    { "role": "h1", "regex": "^\\d+\\s+\\S", "max_len": 40, "style": "heading 1" },
+    { "role": "caption", "regex": "^图\\s?\\d+([.\\-－—]\\d+)?\\s", "style": "caption", "center": true, "no_indent": true },
+    { "role": "tablecaption", "regex": "^表\\s?\\d+([.\\-－—]\\d+)?\\s", "style": "caption", "center": true, "no_indent": true, "keep_next": true },
+    { "role": "ref", "regex": "^\\[\\d+\\]", "style": "参考文献" }
+  ]
+}

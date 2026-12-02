@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "deliverables": [
+    "literature"
+  ],
+  "topic": "",
+  "discipline": "",
+  "focus": "",
+  "templates": {
+    "docx": "",
+    "docxSource": "default",
+    "pptx": "",
+    "pptxSlides": null,
+    "pptxConfirmedByUser": false
+  },
+  "requirements": {
+    "paperCount": 15,
+    "researchOnly": true,
+    "minYear": 2021,
+    "yearExclusive": false,
+    "maxMajor": 5,
+    "maxMinor": 0,
+    "maxTitleLength": 20,
+    "minChars": null,
+    "maxChars": null,
+    "abstract": true,
+    "keywords": true,
+    "requireFigures": true,
+    "requirePdf": true,
+    "requireZotero": true,
+    "dynamicCitations": true,
+    "experiments": false
+  },
+  "sources": [],
+  "claims": [],
+  "figures": [],
+  "deliverables_files": [],
+  "checks": [],
+  "progress": {
+    "stage": "scope",
+    "completed": [],
+    "blockers": [],
+    "nextAction": ""
+  },
+  "_sources_item": {
+    "id": "S01",
+    "title": "",
+    "authors": "",
+    "year": 2024,
+    "journal": "",
+    "doi": "",
+    "pmcid": "",
+    "locator": "",
+    "articleType": "research",
+    "relevance": "confirmed",
+    "readLevel": "fulltext",
+    "pdfPath": "01_pdfs/01_作者年_PMC1234567.pdf",
+    "pdfVerification": "页数 12 / 前3页 4821 字符 / 标题前6词命中",
+    "zoteroKey": "",
+    "collectionKey": "",
+    "attachmentKey": ""
+  },
+  "_figures_item": {
+    "id": "F01",
+    "sourceId": "S01",
+    "sourceLocator": "Fig.2 (p.5)",
+    "path": "08_论文插图/图1_xxx.png",
+    "caption": "图1 十五字以内的一句话",
+    "origin": "原图裁切，未改数据",
+    "license": "CC BY 4.0",
+    "citeKey": "",
+    "usedIn": "正文第2节"
+  }
+}
