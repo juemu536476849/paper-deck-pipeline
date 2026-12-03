@@ -35,6 +35,7 @@
 | A17 | 图文/引文语义复核 | `references/review-prompts.md`（P1/P2） | 图片逐张「是否支撑」、文献逐条「是否支持该句」均有结论，无 RED；核验层级写进交付说明 |
 | A18 | 并列引注 | `scripts/verify_docx.py` 的 WARN + 逐处判读 | 正文一处引多篇处数须逐处说明为何不能拆成两句；能拆未拆记为 AMBER；图注一律一处一篇 |
 | A19 | 并引格式 | `scripts/lint_language.py` + `scripts/verify_docx.py` | 两篇并引是一个标记 `[@A; @B]`，渲染成 `[1,2]`；出现相邻的 `[@A][@B]` 或 `[1][2]` 不合格 |
+| A20 | 执行清单 | `scripts/check_checklist.py` | 必做行齐全、无未完成、跳过有理由、完成有证据；契约变更后清单已重生 |
 
 ## B. PPT（pptx）
 
