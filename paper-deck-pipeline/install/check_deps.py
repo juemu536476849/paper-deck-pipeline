@@ -253,7 +253,9 @@ def check_optional():
     return rows
 
 
-NEED_MCP = ["zotero", "reference", "academic", "searchlight", "playwright"]
+NEED_MCP = ["zotero", "reference", "academic", "searchlight", "playwright",
+            "cas-journal", "markitdown-pdfimg"]
+OPTIONAL_MCP = ["wps"]
 
 
 def _read_json(path):
@@ -328,8 +330,49 @@ def _hub_catalogs(home):
     return out
 
 
+def _scan_host_mcps():
+    """扫宿主配置文件，返回 (found_paths, server_names)。"""
+    home = os.path.expanduser("~")
+    cands = [
+        os.path.join(home, ".dsh", "mcp.json"),
+        os.path.join(home, ".codex", "config.toml"),
+        os.path.join(home, ".codex", "mcp", "mcp.json"),
+        os.path.join(home, ".claude.json"),
+        os.path.join(home, ".config", "magpie", "mcp.json"),
+        os.path.join(home, ".config", "magpie", "mcp-hub-servers.json"),
+    ]
+    found = [c for c in cands if os.path.isfile(c)]
+    names = set()
+    for c in found:
+        names |= _config_server_names(c)
+    return found, names
+
+
+def mcp_status():
+    """给 --json / agent 用的机器可读状态。"""
+    found, names = _scan_host_mcps()
+    need = list(NEED_MCP)
+    missing = [n for n in need if n not in names]
+    if missing:  # 聚合器目录也算：宿主经 hub 用到的 server 记入
+        for cat in _hub_catalogs(os.path.expanduser("~")):
+            if cat["wired"] & set(need):
+                names |= set(cat["mcps"]) & set(need)
+        missing = [n for n in need if n not in names]
+    return {
+        "need": need,
+        "optional": list(OPTIONAL_MCP),
+        "found": len(found),
+        "missing": missing,
+        "ok": not missing,
+        "next": [] if not missing else [
+            "python install/check_deps.py --json   # 复查",
+            "照 references/mcp-setup.md §3 逐个装，§4 注册并各调一次最小请求",
+        ],
+    }
+
+
 def check_mcp_hints():
-    """体检 MCP 五件套对本宿主是否可用。
+    """体检 MCP 七件套（wps 可选）对本宿主是否可用。
 
     主路径是直连：绝大多数人把 server 一个个写进自己的 MCP 配置里，这里结构化
     解析配置、精确比对 server 名，找到就算过。
@@ -343,23 +386,12 @@ def check_mcp_hints():
     home = os.path.expanduser("~")
     need = NEED_MCP
 
-    cands = [
-        os.path.join(home, ".dsh", "mcp.json"),
-        os.path.join(home, ".codex", "config.toml"),
-        os.path.join(home, ".codex", "mcp", "mcp.json"),
-        os.path.join(home, ".claude.json"),
-        os.path.join(home, ".config", "magpie", "mcp.json"),
-        os.path.join(home, ".config", "magpie", "mcp-hub-servers.json"),
-    ]
-    found = [c for c in cands if os.path.isfile(c)]
-    names = set()
-    for c in found:
-        names |= _config_server_names(c)
+    found, names = _scan_host_mcps()
     missing = [n for n in need if n not in names]
     where = "、".join(os.path.basename(p) for p in found[:3]) or "无配置文件"
 
     if found and not missing:
-        rows.append((OK, "MCP 五件套",
+        rows.append((OK, "MCP 七件套",
                      "在 %s 里全部注册（运行时以 <server>__<tool> 前缀为准）" % where))
         return rows
 
@@ -374,18 +406,18 @@ def check_mcp_hints():
         detail = "宿主 %s 的 %s 经 %s 聚合目录对本宿主打开" % (
             cat["host"], "、".join(via), cat["label"])
         if rest:
-            rows.append((WARN, "MCP 五件套",
+            rows.append((WARN, "MCP 七件套",
                          detail + "；仍缺 %s → 在 %s 的库里给它们打开，或照 references/mcp-setup.md 装"
                          % ("、".join(rest), cat["label"])))
         else:
-            rows.append((OK, "MCP 五件套", detail + "（运行时以 <server>__<tool> 前缀为准）"))
+            rows.append((OK, "MCP 七件套", detail + "（运行时以 <server>__<tool> 前缀为准）"))
         return rows
 
     if not found:
         rows.append((WARN, "MCP 配置",
                      "没找到宿主 MCP 配置文件 → agent 照 references/mcp-setup.md 现装；见 docs/MCP.md"))
     else:
-        rows.append((WARN, "MCP 五件套",
+        rows.append((WARN, "MCP 七件套",
                      "缺 %s（结构化查于 %s）→ agent 照 references/mcp-setup.md 现场装；见 docs/MCP.md"
                      % ("、".join(missing), where)))
     return rows
@@ -430,7 +462,8 @@ def main():
     sections.append(("MCP", check_mcp_hints()))
 
     if args.json:
-        print(json.dumps({"sections": sections, "missing": hard_missing}, ensure_ascii=False, indent=2))
+        print(json.dumps({"sections": sections, "missing": hard_missing,
+                          "mcp": mcp_status()}, ensure_ascii=False, indent=2))
         return 1 if hard_missing else 0
 
     print("=" * 72)

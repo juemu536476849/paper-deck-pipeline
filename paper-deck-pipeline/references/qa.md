@@ -31,7 +31,7 @@
 | A13 | PDF | 已导出 | 页数合理，中文字体正常 |
 | A14 | 台账 | `check_figures.py --ledger` + `paper_audit` | 台账逐条对上图号、sourceId/origin 非空、图片路径存在；paper_audit blocking = 0 |
 | A15 | SHA | `sha256sum` | 已写进交付说明 |
-| A16 | MCP 五件套 | 工具列表 / `install/check_deps.py` | `zotero` `reference` `academic` `searchlight` `playwright` 五个都在位；确有缺失的，交付说明里已写明降级范围 |
+| A16 | MCP 七件套 | 工具列表 / `install/check_deps.py` | `zotero` `reference` `academic` `searchlight` `playwright` `cas-journal` `markitdown-pdfimg` 七个都在位（`wps` 可选）；确有缺失的，交付说明里已写明降级范围 |
 | A17 | 图文/引文语义复核 | `references/review-prompts.md`（P1/P2） | 图片逐张「是否支撑」、文献逐条「是否支持该句」均有结论，无 RED；核验层级写进交付说明 |
 | A18 | 并列引注 | `scripts/verify_docx.py` 的 WARN + 逐处判读 | 正文一处引多篇处数须逐处说明为何不能拆成两句；能拆未拆记为 AMBER；图注一律一处一篇 |
 | A19 | 并引格式 | `scripts/lint_language.py` + `scripts/verify_docx.py` | 两篇并引是一个标记 `[@A; @B]`，渲染成 `[1,2]`；出现相邻的 `[@A][@B]` 或 `[1][2]` 不合格 |

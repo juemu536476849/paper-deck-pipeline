@@ -98,7 +98,9 @@ pip install -r paper-deck-pipeline/install/requirements.txt
 
 最关键的一条：Zotero 的本地 API 端口是 `23119`，MCP 侧要指到它。装完 MCP 后确认 `zotero`、`reference`、`academic`、`searchlight`、`playwright` 五个都通。
 
-> **不想自己配也行**：skill 的铁律 11 规定，agent 读到 skill 就先体检这五个 MCP 在不在位，
+> **想直接交给 AI 配：读 `docs/AGENT-SETUP.md`（§1 是一段可粘贴的 prompt，§2 是机器可验契约）。**
+>
+> **不想自己配也行**：skill 的铁律 11 规定，agent 读到 skill 就先体检这七个 MCP 在不在位（`wps` 除外），
 > **缺的本轮当场装上**（配方在 `references/mcp-setup.md`，agent 照着走）。
 > 手配是为了让第一次装可控；agent 自动补装是兜底，不是替代。
 

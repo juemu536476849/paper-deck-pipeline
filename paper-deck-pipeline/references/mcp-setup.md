@@ -1,11 +1,11 @@
-# MCP 五件套：体检与补装（agent 照着做）
+# MCP 七件套（wps 可选）：体检与补装（agent 照着做）
 
-> 这页是**操作手册**，不是给人读的说明书。铁律 11 要求：读到 `paper-deck-pipeline` 就必须先查这 5 个 MCP 在不在位，
+> 这页是**操作手册**，不是给人读的说明书。铁律 11 要求：读到 `paper-deck-pipeline` 就必须先查这 7 个 MCP 在不在位（`wps` 可选），
 > 缺的**本轮当场装上**，装完才往下走。照着 §1→§4 走一遍就行。
 
 ---
 
-## 1. 五个必须是哪五个
+## 1. 七个必须是哪七个（`wps` 可选）
 
 | server | 用在哪 | 上游 | 入口（本机实测可用） |
 |---|---|---|---|
@@ -14,8 +14,11 @@
 | `academic` | S1–S2 全文抓取（arXiv / ACM / IEEE / CNKI / 万方） | [`academic-mcp`](https://github.com/heisenbear-rebirth/academic-mcp) | `python server.py` |
 | `searchlight` | S1–S2 免费网页搜索 + 正文抽取 | PyPI `searchlight-mcp`（[`smart-web-search`](https://github.com/McKenzieIT/smart-web-search)） | `python -m searchlight` |
 | `playwright` | S1–S2 真浏览器：巡站、验证码页、下 PDF | `@playwright/mcp`（Microsoft 官方） | `npx -y @playwright/mcp@latest` |
+| `cas-journal` | S1 分区 / JCR 影响因子 / CCF | [`cas-journal-mcp`](https://github.com/Cuberskyleaf/cas-journal-mcp) | `python server.py`（见 §3.6） |
+| `markitdown-pdfimg` | S2/S8 PDF → Markdown、抽图 | PyPI `markitdown-mcp`（+ pdfimg 补丁） | `python -m markitdown_mcp`（见 §3.7） |
 
-另外三个（`cas-journal` / `markitdown-pdfimg` / `wps`）是**可选**：缺了不影响开工，见 `docs/MCP.md` §1。
+只有 `wps`（S6 的 WPS 操作，可用 LibreOffice 顶）是**可选**：缺了不算没配好。
+其余 7 个全都要，缺哪个补哪个。
 
 **装不上任何一个**：如实报告「哪个没装上、为什么、哪一段因此降级」，并把受影响阶段标成降级执行。
 **严禁假装装好了**——那是铁律 9 禁止的「编造」。
@@ -26,13 +29,13 @@
 
 ### 2.1 看自己的工具清单（最准、零成本，先做这步）
 
-宿主已注册的 MCP，会以 `<server>__<tool>` 的形式出现在你的工具列表里。五个前缀：
+宿主已注册的 MCP，会以 `<server>__<tool>` 的形式出现在你的工具列表里。七个前缀：
 
 ```
-zotero__      reference__      academic__      searchlight__      playwright__
+zotero__   reference__   academic__   searchlight__   playwright__   cas-journal__   markitdown-pdfimg__
 ```
 
-- 五个前缀都在 → 已注册，直接跳 §4 验证。
+- 七个前缀都在 → 已注册，直接跳 §4 验证（`wps__` 有没有都不影响）。
 - 缺哪个 → 记下来，走 §3 装那个。
 - 一个前缀都没有 → 宿主根本没加载 MCP 配置，走 §3 装完还要 §4 注册。
 
@@ -56,6 +59,8 @@ zotero-mcp-venv/      # pyzotero-mcp
 reference-mcp/        # .venv + server.py
 academic-mcp/         # .venv + server.py
 searchlight-venv/     # python -m searchlight
+cas-journal-mcp/      # .venv + server.py
+markitdown-venv/      # -m markitdown_mcp
 ```
 
 `playwright` 不落盘（走 npx 缓存），查 `npx -y @playwright/mcp@latest` 能否拉起来即可。
@@ -127,6 +132,26 @@ python -m venv "$MCP_HOME/searchlight-venv"
 npx playwright install chromium
 ```
 
+### 3.6 `cas-journal`
+
+```bash
+git clone https://github.com/Cuberskyleaf/cas-journal-mcp "$MCP_HOME/cas-journal-mcp"
+cd "$MCP_HOME/cas-journal-mcp" && python -m venv .venv
+.venv/Scripts/pip.exe install -r requirements.txt
+```
+
+入口是 `server.py`（不是 `-m`）：`command` 指 venv 的 `python.exe`、`args` 指 `server.py`。加 `FASTMCP_QUIET=1` 压日志。
+
+### 3.7 `markitdown-pdfimg`
+
+```bash
+python -m venv "$MCP_HOME/markitdown-venv"
+"$MCP_HOME/markitdown-venv/Scripts/pip.exe" install markitdown-mcp
+```
+
+入口 `-m markitdown_mcp`。标准包只有 `convert_to_markdown`；`extract_pdf_images` 要 pdfimg 补丁包，
+拿到目录后 `pip install -e <pdfimg目录>/src` 覆盖同名模块。`PDF_IMG_ALLOWED_DIR` 指向论文工作区，限制写图范围。
+
 ---
 
 ## 4. 注册 + 验证（装完必须做，否则宿主根本不知道有它）
@@ -197,15 +222,17 @@ args = ["--enable-writes", "--enable-deletes"]
 ## 5. 装不上时的降级说明（照这个格式说，别含糊）
 
 ```
-MCP 五件套体检结果：
-  zotero      ✅ 已就位
-  reference   ✅ 已就位
-  academic    ❌ 没装上 —— 原因：<网络超时 / 无写权限 / 宿主不支持 stdio>
-  searchlight ✅ 已就位
-  playwright  ✅ 已就位
+MCP 七件套体检结果（wps 可选，未列入）：
+  zotero             ✅ 已就位
+  reference          ✅ 已就位
+  academic           ❌ 没装上 —— 原因：<网络超时 / 无写权限 / 宿主不支持 stdio>
+  searchlight        ✅ 已就位
+  playwright         ✅ 已就位
+  cas-journal        ✅ 已就位
+  markitdown-pdfimg  ✅ 已就位
 影响：S2 全文抓取改用 reference + playwright 兜底，CNKI/万方命中会变少；
       Zotero 写入与引注（zotero）不受影响。
 下一步：<用户可做的具体动作，如「代理可用时重试」/「手动装 X 后重开宿主」>
 ```
 
-**只要五个里缺任意一个就要写这段**，哪怕最终带着降级开工。
+**七个里缺任意一个就要写这段**（`wps` 除外），哪怕最终带着降级开工。

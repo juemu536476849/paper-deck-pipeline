@@ -1,0 +1,47 @@
+{
+  "_note": "paper-deck-pipeline 的 MCP 配置模板：7 个必装（wps 可选，见文件末尾 _wps_optional）。把 <MCP_HOME> 换成安装根（默认 ~/.codex/mcp），<论文工作区> 换成实际目录，Windows 路径用双反斜杠或正斜杠。JSON 不支持注释，说明都放在 _ 开头的键里，宿主会忽略它们。",
+  "mcpServers": {
+    "zotero": {
+      "command": "<MCP_HOME>/zotero-mcp-venv/Scripts/pyzotero-mcp.exe",
+      "args": ["--enable-writes", "--enable-deletes"],
+      "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    },
+    "reference": {
+      "command": "<MCP_HOME>/reference-mcp/.venv/Scripts/python.exe",
+      "args": ["<MCP_HOME>/reference-mcp/server.py"],
+      "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    },
+    "academic": {
+      "command": "<MCP_HOME>/academic-mcp/.venv/Scripts/python.exe",
+      "args": ["<MCP_HOME>/academic-mcp/server.py"],
+      "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    },
+    "searchlight": {
+      "command": "<MCP_HOME>/searchlight-venv/Scripts/python.exe",
+      "args": ["-m", "searchlight"],
+      "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "cas-journal": {
+      "command": "<MCP_HOME>/cas-journal-mcp/.venv/Scripts/python.exe",
+      "args": ["<MCP_HOME>/cas-journal-mcp/server.py"],
+      "env": { "FASTMCP_QUIET": "1", "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    },
+    "markitdown-pdfimg": {
+      "command": "<MCP_HOME>/markitdown-venv/Scripts/python.exe",
+      "args": ["-m", "markitdown_mcp"],
+      "env": { "PDF_IMG_ALLOWED_DIR": "<论文工作区>", "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    }
+  },
+  "_wps_optional": {
+    "说明": "wps 是 8 个里唯一可选的（S6 导 PDF 更顺，没有就用 LibreOffice/Word）。要用就加这一段：",
+    "wps": {
+      "command": "<MCP_HOME>/wps-mcp/.venv/Scripts/wps-mcp.exe",
+      "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+    }
+  },
+  "_verify": "配完跑：python install/check_deps.py --json，期望 mcp.ok=true 且 missing=[]；再按 docs/AGENT-SETUP.md §4 每个 server 真调一次。"
+}

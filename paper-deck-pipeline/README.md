@@ -30,6 +30,8 @@
 
 ## 三条命令装好
 
+> 想直接交给 AI：把 `docs/AGENT-SETUP.md` §1 那段话发给它——依赖、7 个 MCP、Zotero 插件、skill 都按机器可验的步骤配，最后用 `check_deps.py --json` 验收。
+
 ```bash
 python install/install.py
 pip install -r install/requirements.txt
@@ -42,7 +44,7 @@ python install/check_deps.py
 > **它不会替你装 MCP。** MCP 服务器（zotero / reference / academic / searchlight / playwright 等）
 > 要按 [`docs/MCP.md`](docs/MCP.md) 自己配一次；`check_deps.py` 只**检测**你配没配，不会替你写配置。
 >
-> **但 agent 会兜底**：skill 的铁律 11 规定，agent 读到 skill 就先体检这五个 MCP 在不在位，
+> **但 agent 会兜底**：skill 的铁律 11 规定，agent 读到 skill 就先体检这七个 MCP 在不在位（`wps` 除外），
 > **缺的本轮当场装上**（配方在 `references/mcp-setup.md`）；实在装不上会如实说明哪一段降级，
 > 而不是假装装好了。
 
@@ -58,10 +60,13 @@ assets/
   styles/*.csl                  引注样式
 install/
   install.py              一键安装器
-  check_deps.py           依赖体检
+  check_deps.py           依赖体检（--json 给 agent 读）
+  mcp.example.json        7 个必装 MCP 的可抄配置
   requirements.txt
   vendor/                 8 个内嵌子 skill
 docs/                     安装与架构文档
+  AGENT-SETUP.md          交给 AI 配置的 prompt + 机器可验契约
+  MCP.md                  8 个 MCP（除 wps 外 7 个必装）
 ```
 
 许可：本仓库代码与 4 个原创子 skill 为 Apache-2.0（见 `LICENSE`）。

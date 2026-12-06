@@ -3,7 +3,7 @@ name: paper-deck-pipeline
 description: >
   一句话需求直出成套学术交付的编排流水线，**主用途是写课程论文**（文献检索与汇报 PPT 是这条链的两端）。
   先用一组选择题确认「要做哪几样」（文献检索入库 / 课程论文 / 汇报 PPT），再一次性问完剩余规格，
-  开工前自动体检并补装 MCP 五件套（zotero / reference / academic / searchlight / playwright，缺的本轮就装），
+  开工前自动体检并补装 MCP 七件套（zotero / reference / academic / searchlight / playwright / cas-journal / markitdown-pdfimg；除 wps 外全部必装，缺的本轮就装），
   随后自动跑完整链路：检索并下载 PDF → 精读建证据台账 → 写课程论文大纲 → 写正文 → 去 AI 味 →
   Zotero 动态引注 → 套 Word 样式母版排版 → 出 PDF → 按 PPT 模板出可编辑汇报 → 逐层质检交付。
   默认走一套成型的学术写作口径（引注用 Zotero 样式「GB/T 7714—2015（顺序编码，双语，姓名不大写，无URL、DOI）」（随包附 CSL，用户可换）、宋体+Times New Roman、图注≤15字、
@@ -48,15 +48,14 @@ description: >
 8. **PPT 走 ppt-master-skill 的 Edit Native PPTX 路由**；禁 AI 渲染图、禁卡通符号；**配色沿用模板自带色系**，只有用户明确要求改色才动。
 9. **不编造**。任何「已下载 / 已验证 / 已通过」都必须来自本轮真实工具返回；拿不到就说拿不到。
 10. **交付前重算字节数与 SHA256**，清理临时目录，旧稿移入 `99_归档_旧稿/` 而不是删除。
-11. **MCP 五件套必须在位，缺了本轮就装**（`zotero` / `reference` / `academic` / `searchlight` / `playwright`）。
-    **读到本 skill 的第一步就是查这 5 个在不在位**：宿主已注册的 MCP 会在你的工具列表里留下
-    `<server>__<tool>` 前缀（`zotero__` / `reference__` / `academic__` / `searchlight__` / `playwright__`），
-    看前缀就知道缺哪个。
+11. **MCP 七件套必须在位，缺了本轮就装**（`zotero` / `reference` / `academic` / `searchlight` / `playwright` / `cas-journal` / `markitdown-pdfimg`）。
+    **读到本 skill 的第一步就是查这 7 个在不在位**：宿主已注册的 MCP 会在你的工具列表里留下
+    `<server>__<tool>` 前缀（`zotero__` / `reference__` / `academic__` / `searchlight__` / `playwright__` / `cas-journal__` / `markitdown-pdfimg__`），
+    看前缀就知道缺哪个。唯一可选的是 `wps__`（S6 的 WPS 操作，可用 LibreOffice 顶），缺了不算没配好。
     缺的**必须当场装上**——照 `references/mcp-setup.md` 走：装一个、注册一个、验一个，
     **不许**先开工后补，**不许**只丢一句「需要装 MCP」就往下走。
     确实装不上（没网、没权限、宿主不支持 stdio）：**先如实告诉用户**（哪个没装上、为什么、哪一段因此降级），
     把受影响阶段标成降级执行再继续；**严禁假装装好了**。
-    （可选件 `cas-journal` / `markitdown-pdfimg` / `wps` 缺了不阻塞开工。）
 12. **开工先立执行清单，逐步走完**。S0 契约落盘后立刻按 `references/checklist.md` 生成 `qa/checklist.md`；
     此后每轮只推进清单里第一个非 ✅ 的必做项，先做后勾、勾选即留证，不许批量勾选、不许跳步。
     S6 与交付前跑 `scripts/check_checklist.py`，非 0 不得交付；契约变更则重生清单并说明作废项。
@@ -94,6 +93,7 @@ description: >
 
 第一次用这个 skill，先读 `docs/INSTALL.md`（含 `docs/ZOTERO.md`、`docs/MCP.md`、`docs/SKILLS.md`），
 把依赖、子 skill、MCP、Zotero 插件与引注样式装齐；`install/check_deps.py` 一条命令体检。
+想直接交给 AI 配，把 `docs/AGENT-SETUP.md` §1 的 prompt 发给它。
 **没装齐不要开工**——缺 Zotero 插件就出不了引注域，缺子 skill 就出不了 PPT。
 
 ## 1. 总流程
@@ -113,8 +113,8 @@ description: >
 
 ## 2. S0 接单（本 skill 的入口卖点）
 
-**第零步——MCP 五件套体检**（开局就做，**和下面问问题并行**，不许因此拖慢提问）：
-看你的工具列表里有没有 `zotero__` `reference__` `academic__` `searchlight__` `playwright__` 这五个前缀。
+**第零步——MCP 七件套体检**（开局就做，**和下面问问题并行**，不许因此拖慢提问）：
+看你的工具列表里有没有 `zotero__` `reference__` `academic__` `searchlight__` `playwright__` `cas-journal__` `markitdown-pdfimg__` 这七个前缀（`wps__` 可选，缺了不算）。
 缺哪个立刻记下来。**这一步只查不装**，装在第三步（开工前）做。
 
 一句话需求进来后，**不要立刻动手**，执行两步：
@@ -155,11 +155,12 @@ python "$S/check_templates.py"        # 默认 --workspace .，课程根目录�
 问完立刻写契约，并打印一张「开工确认单」给用户复核（课程/主题/交付物/**模板**/篇数/字数/引注/PPT 张数），
 用户回「开工」或「都行」才进入 S1；进入 S1 前先按 `references/checklist.md` 生成 `qa/checklist.md`。
 
-**第三步——MCP 五件套补装（开工前必须完成，铁律 11）**
+**第三步——MCP 七件套补装（开工前必须完成，铁律 11）**
 
-1. 按第零步记下的缺项，照 **`references/mcp-setup.md`** 装：`zotero` / `reference` / `academic` / `searchlight` / `playwright`，
+1. 按第零步记下的缺项，照 **`references/mcp-setup.md`** 装：
+   `zotero` / `reference` / `academic` / `searchlight` / `playwright` / `cas-journal` / `markitdown-pdfimg`，
    一个一个装，**装一个注册一个验一个**（注册片段在 §4.1，验证调用在 §4.2）。
-2. 五个都通 → 打印一行「MCP 五件套就位」，可以开工。
+2. 七个都通 → 打印一行「MCP 七件套就位（wps 未装，不影响）」，可以开工。
 3. 有装不上的 → **先告诉用户**（照 `references/mcp-setup.md` §5 的格式：哪个、为什么、哪一段降级、下一步怎么办），
    用户知情后再决定带降级开工还是先解决。
    **没通知用户就开工 = 违反铁律 11。**
@@ -189,7 +190,7 @@ python "$S/check_templates.py"        # 默认 --workspace .，课程根目录�
 
 | 依赖 | 检查 | 不满足时 |
 |---|---|---|
-| **MCP 五件套** | 工具列表里有没有 `zotero__` `reference__` `academic__` `searchlight__` `playwright__` | **当场装**（`references/mcp-setup.md`），装不上就按该页 §5 如实报告并标降级 |
+| **MCP 七件套** | 工具列表里有没有 `zotero__` `reference__` `academic__` `searchlight__` `playwright__` `cas-journal__` `markitdown-pdfimg__`（`wps__` 可选） | **当场装**（`references/mcp-setup.md`），装不上就按该页 §5 如实报告并标降级 |
 | Zotero 客户端 | `curl -s -H "Zotero-API-Version: 3" http://127.0.0.1:23119/api/users/0/items/top?limit=1` | 提示用户启动 Zotero（用自定义数据目录时启动参数加 `-datadir "<ZOTERO_DATADIR>"`）；**不要用浏览器访问 23119** |
 | node | `node -v` | `zcite_docx.py` 无法跑，提示安装 |
 | LibreOffice Kit | `<DSH>/.../libreoffice-kit/lib/cli.js` 可执行 | 退回 WPS COM 或 Chrome headless |
@@ -199,7 +200,8 @@ python "$S/check_templates.py"        # 默认 --workspace .，课程根目录�
 ## 5. 各阶段去哪看
 
 - **写作与交付风格总账（优先级最高，先读）：`references/user-requirements.md`**
-- **MCP 五件套体检与补装（开工前必做）：`references/mcp-setup.md`**
+- **MCP 七件套体检与补装（开工前必做）：`references/mcp-setup.md`**
+- **把配置交给 AI 做（含 MCP/skill/Zotero 插件的一键约定）：`docs/AGENT-SETUP.md`**
 - 检索与下载：`references/search.md`
 - 全文抽取与证据台账：`references/evidence.md`
 - Zotero 导入与核验：`references/zotero.md`

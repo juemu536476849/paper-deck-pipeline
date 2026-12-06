@@ -4,7 +4,7 @@
 
 | 阶段 | 名称 | 必读 | 主要动作 | 出门门槛 |
 |---|---|---|---|---|
-| **S0** | 接单 | `references/intake.md`、`references/mcp-setup.md` | 开局体检 MCP 五件套 → 问做哪几样（多选）→ 一次性问完规格 → 开工前补装 MCP → 写契约 | 契约无空缺、MCP 五件套就位（或已如实说明降级）、用户回「开工」 |
+| **S0** | 接单 | `references/intake.md`、`references/mcp-setup.md` | 开局体检 MCP 七件套（wps 可选） → 问做哪几样（多选）→ 一次性问完规格 → 开工前补装 MCP → 写契约 | 契约无空缺、MCP 七件套就位（或已如实说明降级）、用户回「开工」 |
 | **S1** | 检索 | `references/search.md` | Europe PMC / playwright 巡站 / DOI 反查，建候选池 | 篇数与年份达标，每篇有 PDF 或确定可下 |
 | **S2** | 证据 | `references/evidence.md` | 抽全文 → 精读 → 写证据摘要 + claims 台账 | 每条论断有 sourceId + 页码 |
 | **S3** | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应；题名与各级标题过 `check_headings.py`（0 命中） |
