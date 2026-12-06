@@ -7,10 +7,10 @@
 | **S0** | 接单 | `references/intake.md`、`references/mcp-setup.md` | 开局体检 MCP 五件套 → 问做哪几样（多选）→ 一次性问完规格 → 开工前补装 MCP → 写契约 | 契约无空缺、MCP 五件套就位（或已如实说明降级）、用户回「开工」 |
 | **S1** | 检索 | `references/search.md` | Europe PMC / playwright 巡站 / DOI 反查，建候选池 | 篇数与年份达标，每篇有 PDF 或确定可下 |
 | **S2** | 证据 | `references/evidence.md` | 抽全文 → 精读 → 写证据摘要 + claims 台账 | 每条论断有 sourceId + 页码 |
-| **S3** | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应 |
-| **S4** | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作逐句清 | 字数达标、语言黑名单 0 命中、六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处、引注全为 `[@KEY]` |
+| **S3** | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应；题名与各级标题过 `check_headings.py`（0 命中） |
+| **S4** | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作逐句清 | 字数达标、语言黑名单 0 命中、六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处、标题写法 0 命中、引注全为 `[@KEY]` |
 | **S5** | 引注排版 | `references/docx.md` | build → zcite → postprocess → verify | 域计数对齐、无 `[@` 残留、样式零直接格式 |
-| **S6** | 质检交付 | `references/qa.md`、`references/review-prompts.md` | `verify_docx --contract` + `check_figures` + `lint_language` + 渲染目检 + `paper_audit` + P1/P2 语义复核 | 0 阻塞，无 RED，PDF 逐页看过 |
+| **S6** | 质检交付 | `references/qa.md`、`references/review-prompts.md` | `verify_docx --contract` + `check_figures` + `check_headings` + `lint_language` + 渲染目检 + `paper_audit` + P1/P2/P5 语义复核 | 0 阻塞，无 RED，PDF 逐页看过 |
 | **S7** | PPT | `references/ppt.md` | 解析模板 → page_plan → 改 SVG → 导出 | lint 清零、quality gate 通过、SHA 重算 |
 
 只做其中几样时，按契约的 `deliverables` 跳过不相干阶段；**S0 永远是第一站**。
@@ -92,7 +92,9 @@ S7  模板.pptx ──page_plan──► SVG 改稿 ──ppt-master──► �
 | `scripts/check_templates.py` | S0 | 探测论文母版与 PPT 模板，打印用哪一份 | — |
 | `scripts/count_chars.py` | S0/S4 | 数汉字数（按契约区间判定） | — |
 | `scripts/extract_pdf.py` | S2 | PDF → 文本 | PyMuPDF |
-| `scripts/lint_language.py` | S4 | 语言黑名单 + 六类防御性写作 + 段首短句 + 中文冒号 | — |
+| `scripts/heading_rules.py` | S3/S4/S6 | 标题判据（字数档位、口语词、人称、标点、导航句）；被 `lint_language` / `verify_docx` / `check_headings` 共用 | — |
+| `scripts/check_headings.py` | S3/S4/S6 | 对大纲 `.md` 或成品 `.docx` 查题名与各级小标题，逐条打印 | — |
+| `scripts/lint_language.py` | S4 | 语言黑名单 + 六类防御性写作 + 段首短句 + 中文冒号 + 标题写作 | — |
 | `scripts/build_paper.py` | S5 | Markdown + 母版 → `.docx`（套样式，不写直接格式） | python-docx |
 | `scripts/postprocess_paper.py` | S5 | 引注后处理（字号、悬挂、样式归位） | python-docx |
 | `scripts/verify_docx.py` | S5 | 域计数、`[@` 残留、直接格式核对 | python-docx |
@@ -131,6 +133,7 @@ S7  模板.pptx ──page_plan──► SVG 改稿 ──ppt-master──► �
 |---|---|
 | 换一个引注样式 | `assets/styles/` 放新的 `.csl` + 改 `zotero-word-cite/styles.json` + 改主 SKILL.md 铁律 4 |
 | 加一条语言禁令 | `references/writing.md` §3.5 + `scripts/lint_language.py` 加正则 |
+| 加一条标题禁令 / 改字数档位 | `scripts/heading_rules.py`（只改这一处，`lint_language`、`verify_docx`、`check_headings` 同时生效）+ `references/writing.md` §2.1 的字数表 |
 | 换检索源 | `references/search.md` + 加一个 MCP |
 | 加一个子 skill | 见 [`SKILLS.md` §6](SKILLS.md) |
 | 换 PPT 上游 | `references/ppt.md` §0 的入口表 + `PAPER_SKILL_ROOT` |

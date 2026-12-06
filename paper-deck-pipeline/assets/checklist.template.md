@@ -13,13 +13,13 @@
 | C04 | S1 | PDF 下载与归档 | 01_pdfs/ | 下载后逐篇打开校验 | 每篇 PDF 可读、命名规范 | ⬜ | |
 | C05 | S2 | 全文抽取与精读台账 | 02_markdown/ + sources.readLevel | `scripts/extract_pdf.py` | 读过的标 fulltext，论断能指到页码 | ⬜ | |
 | C06 | S3 | 证据台账 | paper-project.json 的 claims / figures | 人工核对 | 每个关键论断都有 sourceIds，图有来源 | ⬜ | |
-| C07 | S4 | 课程论文大纲 | 03_outline/ | 人工 + 契约 | 标题层级与配额符合契约 | ⬜ | |
-| C08 | S4 | 正文 | 07_课程论文/源稿.md | `scripts/count_chars.py` + `scripts/lint_language.py` | 字数在区间内、六类防御性写作零命中 | ⬜ | |
+| C07 | S4 | 课程论文大纲 | 03_outline/ | 人工 + 契约 + `scripts/check_headings.py` | 标题层级与配额符合契约；题名与各级标题过 `check_headings.py`（0 命中） | ⬜ | |
+| C08 | S4 | 正文 | 07_课程论文/源稿.md | `scripts/count_chars.py` + `scripts/lint_language.py` | 字数在区间内、六类防御性写作零命中、标题写法零命中 | ⬜ | |
 | C09 | S4 | 配图与图注（条件：requireFigures） | 08_论文插图/ | `scripts/check_figures.py` | 图号连续唯一、每图被正文引用、图注 ≤15 字 | ⬜ | |
 | C10 | S5 | Zotero 导入与落域 | 07_课程论文/定稿.docx | `zcite_docx.py` | CITATION 与引注处数一致、无 `[@` 残留 | ⬜ | |
 | C11 | S5 | 引注校验 | — | `scripts/verify_docx.py` 的引注项 | 上标方括号、图注一处一篇、并引 `[x,x]` | ⬜ | |
 | C12 | S6 | 构建 docx | 07_课程论文/定稿.docx | `scripts/build_paper.py` + `scripts/postprocess_paper.py` | 生成成功、样式零直接格式 | ⬜ | |
-| C13 | S6 | 结构体检 | — | `scripts/verify_docx.py --contract` | 0 FAIL（图号、标题配额、域结构） | ⬜ | |
+| C13 | S6 | 结构体检 | — | `scripts/verify_docx.py --contract` | 0 FAIL（图号、标题配额、标题简短且学术化、域结构） | ⬜ | |
 | C14 | S6 | 图片体检 | — | `scripts/check_figures.py --ledger` | 0 FAIL（引用、图注、台账一致） | ⬜ | |
 | C15 | S6 | 语言体检 | — | `scripts/lint_language.py` | 0 ERROR | ⬜ | |
 | C16 | S6 | 渲染 PDF 并逐页目检 | 07_课程论文/定稿.pdf | `scripts/render_pdf.py` | 逐页看过，版式与图注正常 | ⬜ | |

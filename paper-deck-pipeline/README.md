@@ -9,6 +9,11 @@
 这是**编排层 skill**：不重复实现排版引擎、引注引擎、PPT 引擎，
 只决定**何时读哪个子 skill、跑哪个脚本、过哪道门槛**。
 
+写作口径里有一条硬约束：**题名与各级小标题必须简短、学术化、书面语**——题名 ≤15 字（硬上限 20）、
+一级 ≤11、二级 ≤7、三级 ≤5，禁口语词、第二人称「你」、问号感叹号、冒号分号与「本文将…」导航句。
+判据只有一份 `scripts/heading_rules.py`，大纲（S3）、源稿（S4）、docx（S6）三处都过
+`scripts/check_headings.py` 闸门，非 0 不得往下走。
+
 ## 第一次用先读
 
 | 文档 | 内容 |
@@ -42,8 +47,8 @@ python install/check_deps.py
 
 ```text
 SKILL.md                  编排层主文件（铁律 + 门槛 + S0–S7）
-references/               各阶段怎么干（12 篇，含 mcp-setup.md）
-scripts/                  9 个脚本（零硬编码路径）
+references/               各阶段怎么干（14 篇，含 mcp-setup.md）
+scripts/                  13 个脚本（零硬编码路径）
 assets/
   paper-project.template.json   契约模板
   模版_占位.docx                占位母版（换成你自己的）

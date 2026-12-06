@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""docx 交付体检：Zotero 域 / 样式纯净度 / 图注（含图注引注上标与一处一篇）/ 字数 / 残留物 / 标题配额。
+"""docx 交付体检：Zotero 域 / 样式纯净度 / 图注（含图注引注上标与一处一篇）/ 字数 / 残留物 / 标题配额与标题写法。
 
 用法:
     python verify_docx.py 07_课程论文/课程论文_样式版.docx
@@ -9,7 +9,7 @@
 
 --contract 指向 paper-project.json：按 requirements.maxMajor 数一级标题、按
 requirements.maxMinor 数「每级」二级/三级小标题（无小标题档 maxMinor=0）。
-图号连续性与唯一性是常开检查，不依赖契约。
+图号连续性与唯一性、标题简短且学术化是常开检查，不依赖契约；判据来自 heading_rules.py。
 
 退出码: 0 全通过；1 有 FAIL
 """
@@ -23,6 +23,9 @@ from pathlib import Path
 
 from docx import Document
 from docx.oxml.ns import qn
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import heading_rules as hr  # noqa: E402
 
 # Windows 控制台默认不是 UTF-8，中文输出会乱码；统一在这里钉死。
 try:
@@ -236,6 +239,19 @@ def verify(path: Path, template: Path, target: int, contract: dict | None = None
         check("无四级及以下标题", levels[4] == 0, f"四级 {levels[4]} 个")
         if req.get("requireFigures") and figs == 0:
             check("契约要求插图", False, "requireFigures=true 但检测到 0 张图")
+
+    # --- 标题简短且学术化（常开，不依赖契约；判据与 lint_language 同源） ---
+    bad_headings = []
+    for p in doc.paragraphs:
+        sname = p.style.name if p.style is not None else ""
+        lvl = hr.level_of_style(sname)
+        if not lvl or not p.text.strip():
+            continue
+        issues = hr.analyze(p.text, lvl)
+        if issues:
+            bad_headings.append((p.text.strip()[:30], hr.summarize(issues)))
+    check("标题简短且学术化", not bad_headings,
+          f"命中 {len(bad_headings)} 条  {bad_headings[:3]}" if bad_headings else "")
 
     check("无残留手工字体/字号/加粗", not rpr_violation,
           f"违规 run {len(rpr_violation)} 个" + (f" 例: {rpr_violation[0]}" if rpr_violation else ""))

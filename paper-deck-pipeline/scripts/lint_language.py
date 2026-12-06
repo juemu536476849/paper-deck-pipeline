@@ -28,6 +28,14 @@ try:  # Windows 控制台默认 GBK，强制 UTF-8 输出，避免中文乱码�
 except Exception:
     pass
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import heading_rules as hr  # noqa: E402
+
+# Markdown 标题层级 → heading_rules 的层级键（与 build_paper.py 的映射一致）
+MD_LEVELS = {1: "title", 2: "h1", 3: "h2", 4: "h3"}
+# 标题行由 heading_rules 判冒号/分号，这里不再重复报
+DEDUP_ON_HEADING = {"中文冒号", "分号"}
+
 # (级别, 名称, 正则, 处理建议)
 RULES = [
     # —— 硬错误 ——
@@ -173,11 +181,20 @@ def main():
     masked = ref_mask(lines)
     hits = []
 
-    # 行级
+    # 行级：标题行先过 heading_rules（长度 / 学术化 / 口语词），再过通用规则
     for i, line in enumerate(lines, 1):
         if not line.strip() or masked(i) or is_label_line(line):
             continue
+        is_heading = False
+        if re.match(r"^#{1,4}\s", line):
+            hashes = len(line) - len(line.lstrip("#"))
+            if hashes in MD_LEVELS:
+                is_heading = True
+                for it in hr.analyze(line, MD_LEVELS[hashes]):
+                    hits.append((it["level"], i, it["name"], line.strip()[:90], it["advice"]))
         for level, name, pattern, advice in RULES:
+            if is_heading and name in DEDUP_ON_HEADING:
+                continue
             if re.search(pattern, line):
                 hits.append((level, i, name, line.strip()[:90], advice))
 

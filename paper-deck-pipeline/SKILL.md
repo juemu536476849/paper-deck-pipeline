@@ -8,6 +8,7 @@ description: >
   Zotero 动态引注 → 套 Word 样式母版排版 → 出 PDF → 按 PPT 模板出可编辑汇报 → 逐层质检交付。
   默认走一套成型的学术写作口径（引注用 Zotero 样式「GB/T 7714—2015（顺序编码，双语，姓名不大写，无URL、DOI）」（随包附 CSL，用户可换）、宋体+Times New Roman、图注≤15字、
   防御性写作零容忍（六类全清，另禁段首短句、禁中文冒号、少用分号）、
+  题名与各级小标题限字数且必须学术化（禁口语词、禁第二人称、禁疑问句与感叹号）、
   PPT 张数与配色随模板），张数一律在开工问卷里让用户确认，配色默认沿用用户模板自带色系。
   Use when the user asks 帮我写课程论文、根据这个主题找文献写论文、把论文做成汇报PPT、
   找文献并导入Zotero、一键出论文和PPT、从选题做到答辩材料、文献综述加汇报课件、
@@ -58,6 +59,12 @@ description: >
 12. **开工先立执行清单，逐步走完**。S0 契约落盘后立刻按 `references/checklist.md` 生成 `qa/checklist.md`；
     此后每轮只推进清单里第一个非 ✅ 的必做项，先做后勾、勾选即留证，不许批量勾选、不许跳步。
     S6 与交付前跑 `scripts/check_checklist.py`，非 0 不得交付；契约变更则重生清单并说明作废项。
+13. **题名与各级小标题必须简短、学术化**。字数按「汉字数 + 英文单词数」计：
+    题名 ≤15（硬上限 20）、一级标题 ≤11（硬上限 15）、二级 ≤7（硬上限 10）、三级 ≤5（硬上限 7）。
+    一律书面语：禁口语词（咱/啥/咋/搞定/干货/手把手/避雷…）、禁第二人称「你」、禁问号与感叹号、
+    禁冒号分号与句末句号、禁「本文将…」导航句、不用「浅谈/初探/之我见」套话、不用「A与B」并列式。
+    判据与词表只有一份，在 `scripts/heading_rules.py`；`lint_language.py` 与 `verify_docx.py` 都已内置。
+    S3 出大纲、S4 出稿、S6 交付前各跑一次 `python scripts/check_headings.py <大纲|源稿|docx>`，非 0 不得进入下一步。
 
 ### 0.1 路径与环境变量（本 skill 不写死任何机器路径）
 
@@ -88,10 +95,10 @@ description: >
 | S0 | 接单 | `references/intake.md` | 先问做哪几样，再一次性问完规格，写 `paper-project.json` | 契约无空缺，用户回「开工」 |
 | S1 | 检索 | `references/search.md` | Europe PMC / playwright 巡站 / DOI 反查，建候选池 | 篇数与年份达标，每篇有 PDF 或确定可下 |
 | S2 | 证据 | `references/evidence.md` | 抽全文 → 精读 → 写证据摘要 + claims 台账 | 每条论断有 sourceId + 页码 |
-| S3 | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应 |
-| S4 | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作逐句清 | 字数达标、语言黑名单 0 命中、六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处、引注全为 `[@KEY]`、并列引注尽量少 |
+| S3 | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应；题名与各级标题过 `check_headings.py` |
+| S4 | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作逐句清 | 字数达标、语言黑名单 0 命中、六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处、标题写法 0 命中、引注全为 `[@KEY]`、并列引注尽量少 |
 | S5 | 引注排版 | `references/docx.md` | build → zcite → postprocess → verify | 域计数对齐、无 `[@` 残留、样式零直接格式 |
-| S6 | 质检交付 | `references/qa.md` + `references/checklist.md` | `verify_docx --contract` + `check_figures` + `lint_language` + `check_checklist` + 渲染目检 + `paper_audit` | 0 阻塞，清单全绿，PDF 逐页看过 |
+| S6 | 质检交付 | `references/qa.md` + `references/checklist.md` | `verify_docx --contract` + `check_figures` + `check_headings` + `lint_language` + `check_checklist` + 渲染目检 + `paper_audit` | 0 阻塞，清单全绿，PDF 逐页看过 |
 | S7 | PPT | `references/ppt.md` | 解析模板 → page_plan → 改 SVG → 导出 | lint 清零、quality gate 通过、SHA 重算 |
 
 只做其中几样时，按 `paper-project.json.deliverables` 跳过不相干阶段；S0 永远是第一站。
@@ -196,7 +203,7 @@ python "$S/check_templates.py"        # 默认 --workspace .，课程根目录�
 - 图文与引文语义复核提示词：`references/review-prompts.md`
 - 执行清单（生成、勾选、校验）：`references/checklist.md`
 - 出问题先查：`references/pitfalls.md`（按症状索引）
-- 脚本：`scripts/`（check_templates / build_paper / zcite 调用见 docx.md / postprocess_paper / extract_pdf / count_chars / lint_language / verify_docx / check_figures / check_checklist / render_pdf / deck_fill）
+- 脚本：`scripts/`（check_templates / build_paper / zcite 调用见 docx.md / postprocess_paper / extract_pdf / count_chars / lint_language / verify_docx / check_headings / heading_rules / check_figures / check_checklist / render_pdf / deck_fill）
 - 契约模板：`assets/paper-project.template.json`
 - 引注样式（CSL）：`assets/styles/gbt7714-2015-bilingual-nouppercase-nourldoi.csl`（CC BY-SA 3.0，见 `docs/ZOTERO.md`）
 - 安装与体检：`docs/INSTALL.md`、`docs/ZOTERO.md`、`docs/MCP.md`、`docs/SKILLS.md`、`install/check_deps.py`
@@ -246,6 +253,6 @@ skill("ppt-master-skill")  →  Error: skill "ppt-master-skill" is not available
 ## 7. 验收清单（浓缩版，详细见 `references/qa.md`）
 
 清单：`scripts/check_checklist.py` 全绿。
-论文：域计数对齐 / 无 `[@` 残留 / 样式零直接格式 / 汉字数达标 / 标题配额与图号过脚本 / 图注≤15字且无来源 / 图注引注为上标 Zotero 域且一处一篇 / 图文引文语义复核无 RED / PDF 逐页目检 / SHA 已重算。
+论文：域计数对齐 / 无 `[@` 残留 / 样式零直接格式 / 汉字数达标 / 标题配额与图号过脚本 / 题名与各级标题简短且学术化（`check_headings.py` 0 命中）/ 图注≤15字且无来源 / 图注引注为上标 Zotero 域且一处一篇 / 图文引文语义复核无 RED / PDF 逐页目检 / SHA 已重算。
 PPT：lint 清零 / quality gate 通过 / 页数 = 用户确认的张数 / 字体英文族名 / 配色与模板一致 / 每页字数不溢出 / SHA 已重算。
 两样都要：交付说明写明每个文件的路径、性质、字节数；临时目录已清理；旧稿已归档。

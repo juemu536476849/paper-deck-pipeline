@@ -23,7 +23,7 @@
 | A5 | 样式分布 | `Counter(p.style.name)` | 无空样式段落 |
 | A6 | 样式一致 | `retypeset.py verify` | 全 OK，零直接格式 |
 | A7 | 字数 | `scripts/count_chars.py` | 在**用户确认的目标** ±15%（实测接受 1500→1675；±10% 过严，只报不拦）。目标必须来自契约，不是默认值 |
-| A8 | 标题配额 | `scripts/verify_docx.py --contract 03_研究设计/paper-project.json` | 一级 ≤ maxMajor；二级/三级每级 ≤ maxMinor（无小标题档填 0）；无四级标题 |
+| A8 | 标题配额与写法 | `scripts/verify_docx.py --contract 03_研究设计/paper-project.json` | 一级 ≤ maxMajor；二级/三级每级 ≤ maxMinor（无小标题档填 0）；无四级标题；「标题简短且学术化」一项须 PASS |
 | A9 | 语言 | `scripts/lint_language.py --strict` | ERROR 0 命中；六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处；WARN 逐条改完 |
 | A10 | 图注 | `scripts/verify_docx.py` + `scripts/check_figures.py` | 每条 ≤15 字、无「来源」；图号连续唯一；每张图正文至少引用一次；引用编号均存在；图注引注须为 Zotero 上标域、一处只引一篇 |
 | A11 | 图数/图文一致 | `scripts/check_figures.py --md … --docx …` | docx 图注数 = 图片数 = 源稿 `![` 数；三方编号集合一致 |
@@ -36,6 +36,7 @@
 | A18 | 并列引注 | `scripts/verify_docx.py` 的 WARN + 逐处判读 | 正文一处引多篇处数须逐处说明为何不能拆成两句；能拆未拆记为 AMBER；图注一律一处一篇 |
 | A19 | 并引格式 | `scripts/lint_language.py` + `scripts/verify_docx.py` | 两篇并引是一个标记 `[@A; @B]`，渲染成 `[1,2]`；出现相邻的 `[@A][@B]` 或 `[1][2]` 不合格 |
 | A20 | 执行清单 | `scripts/check_checklist.py` | 必做行齐全、无未完成、跳过有理由、完成有证据；契约变更后清单已重生 |
+| A21 | 标题简短且学术化 | `scripts/check_headings.py`（大纲 / 源稿 / docx）+ `verify_docx.py` 的「标题简短且学术化」 | 题名 ≤15（硬 20）、一级 ≤11（15）、二级 ≤7（10）、三级 ≤5（7）汉字；无口语词、无第二人称、无问号感叹号、无冒号分号与句末句号、无「本文将…」导航句；非 0 不得交付 |
 
 ## B. PPT（pptx）
 
