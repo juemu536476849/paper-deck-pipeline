@@ -82,7 +82,7 @@ def check_file(path: Path, strict: bool) -> int:
         issues = hr.analyze(text, lvl)
         n = hr.count_units(text)
         label = hr.LEVEL_NAMES.get(lvl, "标题")
-        hard = hr.LIMITS.get(lvl, (15, 20))[1]
+        hard = hr.limit_for(lvl)[1]
         head = f"L{ln} {label}「{text}」{n} 字（上限 {hard}）"
         if not issues:
             print(f"[OK]    {head}")

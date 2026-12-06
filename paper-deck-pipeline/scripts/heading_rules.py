@@ -19,12 +19,16 @@ from __future__ import annotations
 import re
 
 # 建议字数 / 硬上限（汉字计，英文单词按 1 计）
+# 一、二、三级小标题共用同一个字数档，不因层级深浅加减字数；只有题名另一档。
 LIMITS = {
     "title": (15, 20),
-    "h1": (11, 15),
-    "h2": (7, 10),
-    "h3": (7, 10),
+    "sub": (7, 10),
 }
+
+
+def limit_for(level: str) -> tuple[int, int]:
+    """返回该层级的 (建议, 硬上限)；h1/h2/h3 一律走 "sub" 档。"""
+    return LIMITS["title"] if level == "title" else LIMITS["sub"]
 LEVEL_NAMES = {
     "title": "论文标题",
     "h1": "一级标题",
@@ -106,7 +110,7 @@ def analyze(text: str, level: str) -> list[dict]:
     if not body:
         return [{"level": "ERROR", "name": f"{label}为空", "advice": "补上标题文字"}]
 
-    soft, hard = LIMITS.get(level, (15, 20))
+    soft, hard = limit_for(level)
     n = count_units(raw)
     if n > hard:
         out.append({"level": "ERROR", "name": f"{label}超长",
