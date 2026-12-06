@@ -108,7 +108,8 @@ def analyze(text: str, level: str) -> list[dict]:
     body = strip_numbering(raw)
     label = LEVEL_NAMES.get(level, "标题")
     if not body:
-        return [{"level": "ERROR", "name": f"{label}为空", "advice": "补上标题文字"}]
+        return [{"level": "ERROR", "name": f"{label}为空",
+                 "advice": "这一行只有编号或标点，补上标题文字"}]
 
     soft, hard = limit_for(level)
     n = count_units(raw)

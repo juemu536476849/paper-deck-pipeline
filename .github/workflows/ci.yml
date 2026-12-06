@@ -32,9 +32,9 @@ jobs:
       - name: 语言自查器自检（干净样例必须 0 错）
         run: |
           cat > /tmp/clean.md <<'EOF'
-          # 标题
+          # 塘浦圩田的水利与稻作
 
-          ## 第一节
+          ## 第一节 问题的提出
 
           第一段第一句写足二十个汉字以上的完整叙述句，用来避免段首出现短句的常见问题。
           第二句继续把论述往前推一步，把这一节要站住的论点明确写出来，不做额外保留。
@@ -50,7 +50,7 @@ jobs:
           cat > /tmp/bad.md <<'EOF'
           # 标题
 
-          ## 第一节
+          ## 第一节 研究背景
 
           本文仅作初步探讨。
           受数据限制，本研究未能证明这一结论。
@@ -60,3 +60,28 @@ jobs:
             echo "违规样例竟然通过了，这是 bug"
             exit 1
           fi
+
+      - name: 标题自查器自检（合规样例 0 命中、口语化与超长必须拦下）
+        run: |
+          cat > /tmp/h_good.md <<'EOF'
+          # 塘浦圩田的水利与稻作
+
+          ## 问题的提出
+
+          ### 唐宋以前的圩田
+          EOF
+          python paper-deck-pipeline/scripts/check_headings.py /tmp/h_good.md
+
+          cat > /tmp/h_bad.md <<'EOF'
+          # 一个特别复杂的问题：为什么要研究圩田
+
+          ## 咱先聊聊圩田是怎么来的
+          EOF
+          if python paper-deck-pipeline/scripts/check_headings.py /tmp/h_bad.md; then
+            echo "违规标题竟然通过了，这是 bug"
+            exit 1
+          fi
+
+      - name: 参考文献缩进口径自检（母版无条目不适用、残次稿必须拦下）
+        run: |
+          python paper-deck-pipeline/scripts/fix_ref_indent.py paper-deck-pipeline/assets/模版_占位.docx --check
