@@ -37,7 +37,7 @@
 | A19 | 并引格式 | `scripts/lint_language.py` + `scripts/verify_docx.py` | 两篇并引是一个标记 `[@A; @B]`，渲染成 `[1,2]`；出现相邻的 `[@A][@B]` 或 `[1][2]` 不合格 |
 | A20 | 执行清单 | `scripts/check_checklist.py` | 必做行齐全、无未完成、跳过有理由、完成有证据；契约变更后清单已重生 |
 | A21 | 标题简短且学术化 | `scripts/check_headings.py`（大纲 / 源稿 / docx）+ `verify_docx.py` 的「标题简短且学术化」 | 题名 ≤15（硬 20）、一至三级小标题统一 ≤11（15）汉字；无口语词、无第二人称、无问号感叹号、无冒号分号与句末句号、无「本文将…」导航句；非 0 不得交付 |
-| A22 | 参考文献悬挂对齐 | `scripts/fix_ref_indent.py --check` + `verify_docx.py` 的「参考文献悬挂对齐」 | 左缩进=悬挂=24pt（>99 条取 32pt）、制表位同位置、`[n]` 后是制表符、样式与条目都不得残留 `hangingChars`/`leftChars`；模板与成品都过，非 0 不得交付 |
+| A22 | 参考文献悬挂对齐 | `scripts/fix_ref_indent.py --check` + `verify_docx.py` 的「参考文献悬挂对齐」 | 左缩进=悬挂=22pt（两位编号 21pt，留 1pt 间隙）、制表位同位置、`[n]` 后是制表符、样式与条目都不得残留 `hangingChars`/`leftChars`；模板与成品都过，非 0 不得交付 |
 
 ## B. PPT（pptx）
 

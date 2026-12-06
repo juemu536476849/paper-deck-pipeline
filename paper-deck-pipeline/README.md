@@ -14,7 +14,7 @@
 判据只有一份 `scripts/heading_rules.py`，大纲（S3）、源稿（S4）、docx（S6）三处都过
 `scripts/check_headings.py` 闸门，非 0 不得往下走。
 
-参考文献悬挂缩进同理：口径只有一份 `scripts/ref_indent.py`（左缩进=悬挂=24pt、制表位同位置、
+参考文献悬挂缩进同理：口径只有一份 `scripts/ref_indent.py`（左缩进=悬挂=22pt、制表位同位置、
 `[n]` 后是制表符），`postprocess_paper.py` 自动修、`verify_docx.py` 常开查，模板与成品都过。
 
 ## 第一次用先读

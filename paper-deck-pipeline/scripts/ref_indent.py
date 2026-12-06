@@ -29,8 +29,8 @@ from docx.shared import Pt
 
 REF_STYLE_NAMES = ["参考文献", "Bibliography", "书目"]
 REF_RE = re.compile(r"^[\[［]\s*(\d+)\s*[\]］]")
-REF_HANG_PT = 24.0          # 0.85cm；[10] 宽 21pt，留 3pt 间隙
-REF_HANG_PT_3DIGIT = 32.0   # 超过 99 条时：[100] 宽 26.25pt，24pt 不够
+REF_HANG_PT = 22.0          # 0.78cm；两位编号 `[24]` 宽 21pt，留 1pt 间隙
+                            # 课程论文按 ≤100 篇设计，不做三位数预留
 TOL = 0.6                   # 磅值比较容差
 DEFAULT_HALF_PT = 5.25      # 五号 10.5pt 的半角宽
 
@@ -148,10 +148,12 @@ def style_font_pt(style) -> float:
 
 
 def hang_pt_for(doc) -> float:
-    """按条数选档：≤99 条 27pt，否则 32pt。"""
-    nos = [int(m.group(1)) for p in doc.paragraphs
-           if (m := REF_RE.match(p.text))]
-    return REF_HANG_PT_3DIGIT if (max(nos) if nos else 0) >= 100 else REF_HANG_PT
+    """固定 22pt：两位编号宽 21pt，留 1pt 间隙；课程论文不按三位数预留。
+
+    真出现 >99 条的场合（课程论文不该有），把 `REF_HANG_PT` 调到 32 即可，
+    这里不做自动加宽，免得为不存在的三位数把编号后的空白撑大。
+    """
+    return REF_HANG_PT
 
 
 def _set_run_text(r_el, text: str):
@@ -285,13 +287,12 @@ def inspect(doc) -> list[str]:
         if not any(abs(x - hanging) <= TOL for x in positions):
             issues.append(f"样式制表位 {positions} 未落在悬挂位置 {hanging:.1f}pt")
 
-    hang = hang_pt_for(doc)
     half = style_font_pt(style) / 2.0 or DEFAULT_HALF_PT
     max_no = max(int(REF_RE.match(p.text).group(1)) for p in entries)
-    need = len(f"[{max_no}]") * half + 2.0
-    if ind is not None and hanging + TOL < need:
-        issues.append(f"最大编号 {max_no} 需 {need:.1f}pt，悬挂只有 {hanging:.1f}pt，"
-                      f"建议提到 {REF_HANG_PT_3DIGIT:.0f}pt")
+    widest = len(f"[{max_no}]") * half
+    if ind is not None and hanging + TOL < widest:
+        issues.append(f"最大编号 {max_no} 宽 {widest:.1f}pt，悬挂只有 {hanging:.1f}pt，"
+                      f"编号会顶到下一个制表位")
 
     no_tab = []
     bad_direct = []
