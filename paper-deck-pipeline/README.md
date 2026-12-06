@@ -14,6 +14,9 @@
 判据只有一份 `scripts/heading_rules.py`，大纲（S3）、源稿（S4）、docx（S6）三处都过
 `scripts/check_headings.py` 闸门，非 0 不得往下走。
 
+参考文献悬挂缩进同理：口径只有一份 `scripts/ref_indent.py`（左缩进=悬挂=24pt、制表位同位置、
+`[n]` 后是制表符），`postprocess_paper.py` 自动修、`verify_docx.py` 常开查，模板与成品都过。
+
 ## 第一次用先读
 
 | 文档 | 内容 |
@@ -48,7 +51,7 @@ python install/check_deps.py
 ```text
 SKILL.md                  编排层主文件（铁律 + 门槛 + S0–S7）
 references/               各阶段怎么干（14 篇，含 mcp-setup.md）
-scripts/                  13 个脚本（零硬编码路径）
+scripts/                  15 个脚本（零硬编码路径）
 assets/
   paper-project.template.json   契约模板
   模版_占位.docx                占位母版（换成你自己的）

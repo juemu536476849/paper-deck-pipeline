@@ -19,7 +19,7 @@
 | C10 | S5 | Zotero 导入与落域 | 07_课程论文/定稿.docx | `zcite_docx.py` | CITATION 与引注处数一致、无 `[@` 残留 | ⬜ | |
 | C11 | S5 | 引注校验 | — | `scripts/verify_docx.py` 的引注项 | 上标方括号、图注一处一篇、并引 `[x,x]` | ⬜ | |
 | C12 | S6 | 构建 docx | 07_课程论文/定稿.docx | `scripts/build_paper.py` + `scripts/postprocess_paper.py` | 生成成功、样式零直接格式 | ⬜ | |
-| C13 | S6 | 结构体检 | — | `scripts/verify_docx.py --contract` | 0 FAIL（图号、标题配额、标题简短且学术化、域结构） | ⬜ | |
+| C13 | S6 | 结构体检 | — | `scripts/verify_docx.py --contract` | 0 FAIL（图号、标题配额、标题简短且学术化、参考文献悬挂对齐、域结构） | ⬜ | |
 | C14 | S6 | 图片体检 | — | `scripts/check_figures.py --ledger` | 0 FAIL（引用、图注、台账一致） | ⬜ | |
 | C15 | S6 | 语言体检 | — | `scripts/lint_language.py` | 0 ERROR | ⬜ | |
 | C16 | S6 | 渲染 PDF 并逐页目检 | 07_课程论文/定稿.pdf | `scripts/render_pdf.py` | 逐页看过，版式与图注正常 | ⬜ | |

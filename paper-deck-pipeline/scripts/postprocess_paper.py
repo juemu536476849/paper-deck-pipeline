@@ -4,6 +4,8 @@
 
 必须放在 zcite 之后、verify 之前跑。zcite 会给「参考文献」标题和条目
 写入 rFonts/b/sz 这类直接格式，条目也不会自动挂上「参考文献」段落样式。
+最后统一修一次参考文献悬挂缩进：左缩进=悬挂=24pt、制表位同位置、
+编号后 `<w:tab/>`（`ref_indent.py` 是判据源，verify 查同一套口径）。
 
 用法:
     python postprocess_paper.py 课程论文_zotero.docx -o 课程论文_样式版.docx
@@ -15,6 +17,9 @@ from pathlib import Path
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml.ns import qn
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ref_indent as ri  # noqa: E402
 
 # Windows 控制台默认不是 UTF-8，中文输出会乱码；统一在这里钉死。
 try:
@@ -132,9 +137,11 @@ def main():
 
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    ref_stat = ri.fix_document(doc)
     doc.save(str(out))
     print(f"[ok] {out}")
     print(f"     清理直接格式 {n_strip} 处，删空段 {n_removed} 个，文献条目 {n_ref} 条")
+    print(f"     参考文献悬挂缩进 {ref_stat['hang_pt']:.1f}pt，编号后补制表符 {ref_stat['tabified']} 条")
     return 0
 
 

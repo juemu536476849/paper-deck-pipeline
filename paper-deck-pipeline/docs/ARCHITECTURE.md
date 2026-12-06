@@ -10,7 +10,7 @@
 | **S3** | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应；题名与各级标题过 `check_headings.py`（0 命中） |
 | **S4** | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作逐句清 | 字数达标、语言黑名单 0 命中、六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处、标题写法 0 命中、引注全为 `[@KEY]` |
 | **S5** | 引注排版 | `references/docx.md` | build → zcite → postprocess → verify | 域计数对齐、无 `[@` 残留、样式零直接格式 |
-| **S6** | 质检交付 | `references/qa.md`、`references/review-prompts.md` | `verify_docx --contract` + `check_figures` + `check_headings` + `lint_language` + 渲染目检 + `paper_audit` + P1/P2/P5 语义复核 | 0 阻塞，无 RED，PDF 逐页看过 |
+| **S6** | 质检交付 | `references/qa.md`、`references/review-prompts.md` | `verify_docx --contract` + `check_figures` + `check_headings` + `lint_language` + `fix_ref_indent --check` + 渲染目检 + `paper_audit` + P1/P2/P5 语义复核 | 0 阻塞，无 RED，PDF 逐页看过 |
 | **S7** | PPT | `references/ppt.md` | 解析模板 → page_plan → 改 SVG → 导出 | lint 清零、quality gate 通过、SHA 重算 |
 
 只做其中几样时，按契约的 `deliverables` 跳过不相干阶段；**S0 永远是第一站**。
@@ -94,9 +94,11 @@ S7  模板.pptx ──page_plan──► SVG 改稿 ──ppt-master──► �
 | `scripts/extract_pdf.py` | S2 | PDF → 文本 | PyMuPDF |
 | `scripts/heading_rules.py` | S3/S4/S6 | 标题判据（字数档位、口语词、人称、标点、导航句）；被 `lint_language` / `verify_docx` / `check_headings` 共用 | — |
 | `scripts/check_headings.py` | S3/S4/S6 | 对大纲 `.md` 或成品 `.docx` 查题名与各级小标题，逐条打印 | — |
+| `scripts/ref_indent.py` | S5/S6 | 参考文献悬挂缩进口径：固定磅值、制表位、`[n]` 后制表符；被 `postprocess_paper` / `verify_docx` / `fix_ref_indent` 共用 | — |
+| `scripts/fix_ref_indent.py` | S6 | 修既有 `.docx` 的文献缩进（`--check` 只查）；模板与旧稿返修 | python-docx |
 | `scripts/lint_language.py` | S4 | 语言黑名单 + 六类防御性写作 + 段首短句 + 中文冒号 + 标题写作 | — |
 | `scripts/build_paper.py` | S5 | Markdown + 母版 → `.docx`（套样式，不写直接格式） | python-docx |
-| `scripts/postprocess_paper.py` | S5 | 引注后处理（字号、悬挂、样式归位） | python-docx |
+| `scripts/postprocess_paper.py` | S5 | 引注后处理（样式归位 + 参考文献悬挂缩进与制表符） | python-docx |
 | `scripts/verify_docx.py` | S5 | 域计数、`[@` 残留、直接格式核对 | python-docx |
 | `scripts/render_pdf.py` | S6 | `.docx` → `.pdf` + 渲染页图 | PyMuPDF / LibreOffice |
 | `scripts/deck_fill.py` | S7 | PPT 模板填充 | python-pptx |
@@ -134,6 +136,7 @@ S7  模板.pptx ──page_plan──► SVG 改稿 ──ppt-master──► �
 | 换一个引注样式 | `assets/styles/` 放新的 `.csl` + 改 `zotero-word-cite/styles.json` + 改主 SKILL.md 铁律 4 |
 | 加一条语言禁令 | `references/writing.md` §3.5 + `scripts/lint_language.py` 加正则 |
 | 加一条标题禁令 / 改字数档位 | `scripts/heading_rules.py`（只改这一处，`lint_language`、`verify_docx`、`check_headings` 同时生效）+ `references/writing.md` §2.1 的字数表 |
+| 改文献缩进口径 | `scripts/ref_indent.py` 的 `REF_HANG_PT`（同时改 `references/docx.md` 的样式表）；模板里改完跑 `fix_ref_indent.py <模板> --style-only` |
 | 换检索源 | `references/search.md` + 加一个 MCP |
 | 加一个子 skill | 见 [`SKILLS.md` §6](SKILLS.md) |
 | 换 PPT 上游 | `references/ppt.md` §0 的入口表 + `PAPER_SKILL_ROOT` |

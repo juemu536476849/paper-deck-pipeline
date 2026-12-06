@@ -9,7 +9,8 @@
 
 --contract 指向 paper-project.json：按 requirements.maxMajor 数一级标题、按
 requirements.maxMinor 数「每级」二级/三级小标题（无小标题档 maxMinor=0）。
-图号连续性与唯一性、标题简短且学术化是常开检查，不依赖契约；判据来自 heading_rules.py。
+图号连续性与唯一性、标题简短且学术化、参考文献悬挂对齐是常开检查，不依赖契约；
+判据来自 heading_rules.py 与 ref_indent.py。
 
 退出码: 0 全通过；1 有 FAIL
 """
@@ -26,6 +27,7 @@ from docx.oxml.ns import qn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import heading_rules as hr  # noqa: E402
+import ref_indent as ri  # noqa: E402
 
 # Windows 控制台默认不是 UTF-8，中文输出会乱码；统一在这里钉死。
 try:
@@ -252,6 +254,11 @@ def verify(path: Path, template: Path, target: int, contract: dict | None = None
             bad_headings.append((p.text.strip()[:30], hr.summarize(issues)))
     check("标题简短且学术化", not bad_headings,
           f"命中 {len(bad_headings)} 条  {bad_headings[:3]}" if bad_headings else "")
+
+    # --- 参考文献悬挂对齐（常开；判据同源 ref_indent.py） ---
+    ref_issues = ri.inspect(doc)
+    check("参考文献悬挂对齐（固定磅+制表符）", not ref_issues,
+          "；".join(ref_issues[:2]) if ref_issues else "")
 
     check("无残留手工字体/字号/加粗", not rpr_violation,
           f"违规 run {len(rpr_violation)} 个" + (f" 例: {rpr_violation[0]}" if rpr_violation else ""))

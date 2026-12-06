@@ -15,7 +15,7 @@
 | `Heading 2` | 12 pt；before/after=120；firstLine=480；keepNext |
 | `Caption` | 10 pt；**无 ind/spacing → 必须显式居中 + firstLine=0** |
 | `Title` | TNR/宋体 19 pt 加粗；居中；firstLine=0；after=120 |
-| `参考文献` | 10.5 pt；`left=480 hangingChars=200 hanging=480`；before=0 after=60 line=360 auto（1.5 倍）；左对齐 |
+| `参考文献` | 10.5 pt；`left=480 hanging=480`（24 pt，固定磅值）+ 制表位 480；**条目编号后用 `<w:tab/>`，不用空格**；`hangingChars` 等字符单位必须为 0；before=0 after=60 line=360 auto（1.5 倍）；左对齐 |
 | 字符样式 `加粗标签` | styleId `BoldLabel`，rPr 仅 `<w:b/><w:bCs/>` |
 
 ## 1. 六条硬约束
@@ -86,6 +86,8 @@ python "$S/verify_docx.py" 07_课程论文/课程论文_样式版.docx \
 
 **为什么第 3 步不能省**：zcite 会给「参考文献」标题和每条文献写入 `rFonts`/`b`/`sz` 直接格式（实测 4 处），并留下 1 个只含 `w:br` 的空段；文献条目也不会自动挂上「参考文献」段落样式。跳过它，`verify_docx.py` 必然 FAIL 两项。
 
+它还会把「参考文献」样式统一成固定磅值悬挂（左缩进=悬挂=24pt、制表位 24pt），并把每条 `[n]` 后面的空格换成制表符；母版若残留 `hangingChars` 也在这里清掉。母版本身请先用 `python "$S/fix_ref_indent.py" 05_tools/模版_宋体.docx --style-only` 过一遍。
+
 ## 4. 源稿 md 的约定
 
 ```
@@ -140,7 +142,7 @@ python scripts/render_pdf.py 07_课程论文/课程论文_定稿.pdf --out .tmp_
 逐页看：
 - 标题是不是宋体加粗、没有黑体残留
 - 图注是否居中、首行无缩进
-- 参考文献是否悬挂对齐（第二行缩进 2 字符）
+- 参考文献悬挂对齐：左缩进 = 悬挂 = 24pt、制表位 24pt、`[n]` 后是制表符（`python scripts/fix_ref_indent.py 定稿.docx --check`）
 - 有没有表格跨页断行、缺字体方框
 - 摘要/关键词标签是否加粗且后面是空格
 
