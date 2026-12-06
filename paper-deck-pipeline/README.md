@@ -22,7 +22,7 @@
 | 文档 | 内容 |
 |---|---|
 | [`docs/INSTALL.md`](docs/INSTALL.md) | **从 0 开始安装**（主入口，八步） |
-| [`docs/ZOTERO.md`](docs/ZOTERO.md) | 装 Zotero + 4 个必备插件 + **引注样式** |
+| [`docs/ZOTERO.md`](docs/ZOTERO.md) | 装 Zotero + 3 个必备插件 + **引注样式** |
 | [`docs/MCP.md`](docs/MCP.md) | 8 个 MCP 的配置与调用铁律 |
 | [`docs/SKILLS.md`](docs/SKILLS.md) | 子 skill 分工与安装（含上游 PPT skill） |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | S0–S7、数据流、怎么拆包 |

@@ -152,7 +152,7 @@ def main():
     say("\n" + "-" * 68)
     say("装完了。剩下这些不是脚本能干的，按 docs/ 里的指南手工做：")
     say("  1. docs/MCP.md      —— 配 MCP 服务器（zotero / reference / searchlight / academic …）")
-    say("  2. docs/ZOTERO.md   —— 装 Zotero + 4 个必备插件（Ethereal Style / Translate / Linter / 插件市场）+ 选引注样式")
+    say("  2. docs/ZOTERO.md   —— 装 Zotero + 3 个必备插件（Ethereal Style / Translate / 插件市场）+ 选引注样式")
     say("  3. docs/SKILLS.md   —— 单独装 ppt-master-skill（上游 MIT，本包不内嵌）")
     say("  4. 重启你的 agent 会话，然后跑体检：")
     say("       python \"%s\"" % os.path.join(skills_dir, "paper-deck-pipeline",

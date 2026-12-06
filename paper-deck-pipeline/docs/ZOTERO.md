@@ -68,7 +68,6 @@ setx ZOTERO_DATADIR "%USERPROFILE%\Zotero"  # Windows（重开终端生效）
 |---|---|---|
 | **Ethereal Style**（样式管理器） | 在 Zotero 里可视化列出/编辑 CSL 样式，改样式从此不用手改 XML；确认"我用的到底是哪个 GB/T"就靠它 | <https://github.com/muisedestiny/zotero-style> |
 | **Translate for Zotero** | PDF 全文/划词/批注翻译，S2 精读时对照原文 | <https://github.com/windingwind/zotero-pdf-translate> |
-| **Linter for Zotero** | 规范化条目元数据（补 DOI、题名大小写、期刊缩写），直接减少 S2 返工 | <https://github.com/northword/zotero-format-metadata> |
 | **Zotero 插件市场**（Add-on Market） | 一键装插件，后面几个都靠它 | <https://github.com/syt2/zotero-addons> |
 
 #### 强烈建议
@@ -80,11 +79,11 @@ setx ZOTERO_DATADIR "%USERPROFILE%\Zotero"  # Windows（重开终端生效）
 | BiRead | 双语对照阅读，边读边对照 | <https://github.com/WWeiyiWang/BiRead> |
 | Sci-Hub Plugin for Zotero | 按 DOI 自动补 PDF（合规性自负） | <https://github.com/ethanwillis/zotero-scihub> |
 | llm-for-zotero | AI 精读整库论文，自带 MCP | <https://github.com/yilewang/llm-for-zotero> |
-| Green Frog（zotero-updateifs） | 条目上直接显示影响因子 | <https://github.com/redleafnew/zotero-updateifs> |
-| ZotFile | PDF 附件批量重命名 / 移动 | <http://www.zotfile.com> |
-| ShortDOI | DOI 短化 | <https://github.com/wiernik/shortdoi> |
 
 #### 不需要装
+
+**Linter / ZotFile / ShortDOI（DOI Manager）/ Green Frog（updateifs）/ KeepZotero 也不需要。**
+它们解决的是元数据规范化、附件重命名、DOI 短化、影响因子显示、后台常驻，与本流水线（导入 → 域引注 → 参考文献排版）无关；2026-12 起从清单移除，已装的可直接卸载。
 
 **Better BibTeX 不需要。** 本流水线的 `[@KEY]` 用的是 Zotero 条目的 **8 位内部 key**（`zotero-word-cite` 直接从 Zotero 本地 API 取 `key` 字段），
 不是 BBT 的 citekey。想要人类可读的 citekey（如 `wang2024slm`）再自行装 BBT，两者不冲突。

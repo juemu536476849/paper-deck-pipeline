@@ -78,12 +78,12 @@ pip install -r paper-deck-pipeline/install/requirements.txt
 
 ## 3. 第 3 步：Zotero + 插件 + 引注样式
 
-**完整步骤见 [`ZOTERO.md`](ZOTERO.md)**，包括：装 Zotero → 设数据目录 → 装 4 个必备插件 → 装引注样式 → 核验样式。
+**完整步骤见 [`ZOTERO.md`](ZOTERO.md)**，包括：装 Zotero → 设数据目录 → 装 3 个必备插件 → 装引注样式 → 核验样式。
 
 这里只列最短路径：
 
 1. 装 Zotero 7+
-2. 装 4 个必备插件：**Ethereal Style**、**Translate for Zotero**、**Linter for Zotero**、**Zotero 插件市场**
+2. 装 3 个必备插件：**Ethereal Style**、**Translate for Zotero**、**Zotero 插件市场**
 3. 重启 Zotero → 编辑 → 首选项 → 引用 → 样式 → 选「GB/T 7714—2015（顺序编码，双语，姓名不大写，无URL、DOI）」
 4. 设环境变量 `ZOTERO_DATADIR`
 
