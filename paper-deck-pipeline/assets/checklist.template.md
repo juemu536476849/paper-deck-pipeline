@@ -25,4 +25,4 @@
 | C16 | S6 | 渲染 PDF 并逐页目检 | 07_课程论文/定稿.pdf | `scripts/render_pdf.py` | 逐页看过，版式与图注正常 | ⬜ | |
 | C17 | S6 | 交付审计 | — | `paper_audit` | 0 阻塞、需核验项已说明 | ⬜ | |
 | C18 | S7 | 收尾 | — | 人工 | 临时目录已清、旧稿归档、SHA 已重算 | ⬜ | |
-| C19 | S7 | 汇报 PPT（条件：requireSlides） | 09_PPT/ | 子 skill ppt-master 的 lint | 页数 = 确认张数、配色随模板、lint 清零 | ⬜ | |
+| C19 | S7 | 汇报 PPT（条件：requireSlides） | 09_PPT/ | 子 skill ppt-master 的 lint + 全套缩略图比对 + 源文案/最终 PPTX 文本逐句复核 | 页数 = 确认张数、配色随模板、lint 清零；同类页版式统一，页内尽量无小标题，短段落优先于简单要点堆叠；必要小标题/列表有理由；六类防御性写作 0 处且保留真实边界条件 | ⬜ | |
