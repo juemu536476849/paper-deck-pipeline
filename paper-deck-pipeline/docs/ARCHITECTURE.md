@@ -8,7 +8,7 @@
 | **S1** | 检索 | `references/search.md` | Europe PMC / playwright 巡站 / DOI 反查，建候选池 | 篇数与年份达标，每篇有 PDF 或确定可下 |
 | **S2** | 证据 | `references/evidence.md` | 抽全文 → 精读 → 写证据摘要 + claims 台账 | 每条论断有 sourceId + 页码 |
 | **S3** | 大纲 | `references/outline.md` | 论证主线 → 一级/二级标题 + 字数分配 | 标题数、字数预估、每节证据对应；题名与各级标题过 `check_headings.py`（0 命中） |
-| **S4** | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作逐句清 | 字数达标、语言黑名单 0 命中、六类防御性写作 0 命中、段首短句 0 处、中文冒号 0 处、标题写法 0 命中、引注全为 `[@KEY]` |
+| **S4** | 写作 | `references/writing.md` | 写前读去 AI 味规约 → 初稿 → 洗稿 → 六类防御性写作＋AI 金句句式逐句清 | 字数达标、语言黑名单 0 命中、防御性写作（六类＋AI 金句句式）0 命中、段首短句 0 处、中文冒号 0 处、标题写法 0 命中、引注全为 `[@KEY]` |
 | **S5** | 引注排版 | `references/docx.md` | build → zcite → postprocess → verify | 域计数对齐、无 `[@` 残留、样式零直接格式 |
 | **S6** | 质检交付 | `references/qa.md`、`references/review-prompts.md` | `verify_docx --contract` + `check_figures` + `check_headings` + `lint_language` + `fix_ref_indent --check` + 渲染目检 + `paper_audit` + P1/P2/P5 语义复核 | 0 阻塞，无 RED，PDF 逐页看过 |
 | **S7** | PPT | `references/ppt.md` | 解析模板 → page_plan → 改 SVG → 导出 | lint 清零、quality gate 通过、SHA 重算 |
@@ -96,7 +96,7 @@ S7  模板.pptx ──page_plan──► SVG 改稿 ──ppt-master──► �
 | `scripts/check_headings.py` | S3/S4/S6 | 对大纲 `.md` 或成品 `.docx` 查题名与各级小标题，逐条打印 | — |
 | `scripts/ref_indent.py` | S5/S6 | 参考文献悬挂缩进口径：固定磅值、制表位、`[n]` 后制表符；被 `postprocess_paper` / `verify_docx` / `fix_ref_indent` 共用 | — |
 | `scripts/fix_ref_indent.py` | S6 | 修既有 `.docx` 的文献缩进（`--check` 只查）；模板与旧稿返修 | python-docx |
-| `scripts/lint_language.py` | S4 | 语言黑名单 + 六类防御性写作 + 段首短句 + 中文冒号 + 标题写作 | — |
+| `scripts/lint_language.py` | S4 | 语言黑名单 + 六类防御性写作 + AI 金句开场白（writing.md §3.6） + 段首短句 + 中文冒号 + 标题写作 | — |
 | `scripts/build_paper.py` | S5 | Markdown + 母版 → `.docx`（套样式，不写直接格式） | python-docx |
 | `scripts/postprocess_paper.py` | S5 | 引注后处理（样式归位 + 参考文献悬挂缩进与制表符） | python-docx |
 | `scripts/verify_docx.py` | S5 | 域计数、`[@` 残留、直接格式核对 | python-docx |

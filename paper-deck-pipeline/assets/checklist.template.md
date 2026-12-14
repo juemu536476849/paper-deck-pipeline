@@ -14,7 +14,7 @@
 | C05 | S2 | 全文抽取与精读台账 | 02_markdown/ + sources.readLevel | `scripts/extract_pdf.py` | 读过的标 fulltext，论断能指到页码 | ⬜ | |
 | C06 | S3 | 证据台账 | paper-project.json 的 claims / figures | 人工核对 | 每个关键论断都有 sourceIds，图有来源 | ⬜ | |
 | C07 | S4 | 课程论文大纲 | 03_outline/ | 人工 + 契约 + `scripts/check_headings.py` | 标题层级与配额符合契约；题名与各级标题过 `check_headings.py`（0 命中） | ⬜ | |
-| C08 | S4 | 正文 | 07_课程论文/源稿.md | `scripts/count_chars.py` + `scripts/lint_language.py` | 字数在区间内、六类防御性写作零命中、标题写法零命中 | ⬜ | |
+| C08 | S4 | 正文 | 07_课程论文/源稿.md | `scripts/count_chars.py` + `scripts/lint_language.py` | 字数在区间内、防御性写作（六类＋AI 金句句式）零命中、标题写法零命中 | ⬜ | |
 | C09 | S4 | 配图与图注（条件：requireFigures） | 08_论文插图/ | `scripts/check_figures.py` | 图号连续唯一、每图被正文引用、图注 ≤15 字 | ⬜ | |
 | C10 | S5 | Zotero 导入与落域 | 07_课程论文/定稿.docx | `zcite_docx.py` | CITATION 与引注处数一致、无 `[@` 残留 | ⬜ | |
 | C11 | S5 | 引注校验 | — | `scripts/verify_docx.py` 的引注项 | 上标方括号、图注一处一篇、并引 `[x,x]` | ⬜ | |
@@ -25,4 +25,4 @@
 | C16 | S6 | 渲染 PDF 并逐页目检 | 07_课程论文/定稿.pdf | `scripts/render_pdf.py` | 逐页看过，版式与图注正常 | ⬜ | |
 | C17 | S6 | 交付审计 | — | `paper_audit` | 0 阻塞、需核验项已说明 | ⬜ | |
 | C18 | S7 | 收尾 | — | 人工 | 临时目录已清、旧稿归档、SHA 已重算 | ⬜ | |
-| C19 | S7 | 汇报 PPT（条件：requireSlides） | 09_PPT/ | 子 skill ppt-master 的 lint + 全套缩略图比对 + 源文案/最终 PPTX 文本逐句复核 | 页数 = 确认张数、配色随模板、lint 清零；同类页版式统一，页内尽量无小标题，短段落优先于简单要点堆叠；必要小标题/列表有理由；六类防御性写作 0 处且保留真实边界条件 | ⬜ | |
+| C19 | S7 | 汇报 PPT（条件：requireSlides） | 09_PPT/ | 子 skill ppt-master 的 lint + 全套缩略图比对 + 源文案/最终 PPTX 文本逐句复核 | 页数 = 确认张数、配色随模板、lint 清零；同类页版式统一，页内尽量无小标题，短段落优先于简单要点堆叠；必要小标题/列表有理由；防御性写作（六类＋AI 金句句式）0 处且保留真实边界条件 | ⬜ | |
